@@ -37,9 +37,9 @@ input,textarea{font:inherit;user-select:text;-webkit-user-select:text}
 .stage{position:fixed;inset:0;overflow:hidden;background:linear-gradient(180deg,#4f0f1a 0%,#852831 33%,#b45355 55%,#daa493 78%,#ead3c1 100%)}
 .frame{position:absolute;left:0;top:0;width:1440px;height:810px;transform-origin:0 0;--glide:1.6s;--z:1}
 .frame.glide{transition:transform var(--glide) cubic-bezier(.65,0,.35,1),--m0 var(--glide) cubic-bezier(.65,0,.35,1),--mt var(--glide) cubic-bezier(.65,0,.35,1),--mb var(--glide) cubic-bezier(.65,0,.35,1),--ms var(--glide) cubic-bezier(.65,0,.35,1)}
-.frame>img,.frame>video{display:block;position:absolute;max-width:none;pointer-events:none}
-/* Kaustubh's cutout: 1138×1382 source at .68 scale, head over the middle letters, laptop clear of the badge */
-.cut{left:349px;top:-20px;width:773.84px;height:939.76px;z-index:4;pointer-events:none}
+.frame>img,.frame>video,.frame>canvas{display:block;position:absolute;max-width:none;pointer-events:none}
+/* animated Kaustubh: 730×720 cut-out frames on a canvas; size and position are set in fitHero / placeKid */
+.cut{left:540px;top:150px;width:657px;height:648px;z-index:4;pointer-events:none}
 .vflash{position:fixed;inset:0;z-index:15;background:#fff;opacity:0;pointer-events:none}
 .caseplate{left:0;top:-105.47px;width:1440px;height:956.25px;opacity:0;z-index:7;--o:105.47px;--ob:40.78px}
 .caseplate{
@@ -61,12 +61,63 @@ input,textarea{font:inherit;user-select:text;-webkit-user-select:text}
 .script{position:absolute;left:120px;top:148px;z-index:6;font-family:'Caveat Brush',cursive;font-size:82px;line-height:1;color:#fff;letter-spacing:-.5px;white-space:nowrap;transform:rotate(-8deg);transform-origin:0 50%;text-shadow:0 2px 14px rgba(0,0,0,.18);pointer-events:none}
 
 /* the brick phone → AI assistant */
-.phone-hit{position:absolute;left:550px;top:90px;width:155px;height:210px;z-index:6;cursor:pointer;border-radius:30px}
+.phone-hit{display:none}
 .callme{position:absolute;left:250px;top:300px;z-index:6;rotate:-6deg;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;background:#fff;color:var(--ink);font-weight:650;font-size:22px;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 4px 0 rgba(0,0,0,.18),0 8px 18px rgba(0,0,0,.2);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .callme:hover{transform:translateY(-3px) scale(1.04)}
 .callme .ring{display:inline-block;animation:ring 3.6s ease-in-out infinite;transform-origin:50% 60%}
 @keyframes ring{0%,62%,100%{transform:rotate(0)}66%,74%,82%{transform:rotate(-16deg)}70%,78%,86%{transform:rotate(16deg)}}
 body.is-case .phone-hit,body.is-case .callme,body.busy .phone-hit{pointer-events:none}
+@media (min-width:821px){.callme{display:none}}
+
+/* greeting: a soft intro, a typed line, and quick ways in */
+.greet{position:absolute;left:96px;top:370px;width:440px;z-index:6;color:#fff}
+.greet .hi{font-size:23px;line-height:1.3;letter-spacing:-.01em;color:rgba(255,255,255,.82);margin-bottom:18px}
+.greet .say{font-size:30px;line-height:1.28;font-weight:550;letter-spacing:-.025em;min-height:calc(1.28em * 4);margin-bottom:24px;text-shadow:0 2px 16px rgba(42,7,16,.3)}
+.greet .caret{display:inline-block;width:2px;height:1.05em;margin-left:3px;background:#fff;vertical-align:-.16em;animation:blink 1s step-end infinite}
+.greet .caret.off{display:none}
+@keyframes blink{50%{opacity:0}}
+.greet .pills{display:flex;flex-wrap:wrap;gap:9px 7px;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease}
+.greet.ready .pills{opacity:1;transform:none}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:40px;padding:0 19px;border-radius:99px;border:1px solid rgba(0,0,0,.1);background:#fff;color:#141615;font-size:16.5px;font-weight:600;letter-spacing:-.015em;white-space:nowrap;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.pill:hover{background:#141615;color:#fff}
+.pill.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.9)}
+.pill.ghost:hover{background:#fff;color:#141615}
+.pill.ghost u{text-underline-offset:3px;text-decoration-thickness:1px}
+.pill svg{width:13px;height:13px;flex:none}
+.pill .ok{display:none}
+.pill.done .ok{display:inline}
+.pill.done .lbl{display:none}
+body.is-case .greet,body.busy .greet{pointer-events:none}
+.pill{transition:background-color .2s,color .2s,border-color .2s,translate .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.pill:hover{translate:0 -2px;box-shadow:0 6px 16px rgba(42,7,16,.25)}
+.pill.cv{background:var(--accent);border-color:transparent;color:var(--nav-ink)}
+.pill.cv:hover{background:#141615;color:#fff}
+.pill.cv svg{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.pill.cv:hover svg{transform:translateY(2px)}
+.cv-m{display:none}
+
+/* speech bubble: he reacts to what your cursor does */
+.bubble{position:absolute;left:0;top:0;z-index:7;width:max-content;max-width:310px;padding:12px 17px 13px;background:#fff;color:#141615;border-radius:20px 20px 4px 20px;
+  font-size:19px;font-weight:650;line-height:1.25;letter-spacing:-.015em;box-shadow:0 4px 0 rgba(0,0,0,.14),0 14px 30px rgba(42,7,16,.28);
+  translate:-100% -100%;transform-origin:100% 100%;opacity:0;scale:.55;rotate:6deg;pointer-events:none;
+  transition:opacity .18s,scale .4s cubic-bezier(.3,1.7,.5,1),rotate .4s cubic-bezier(.3,1.7,.5,1)}
+.bubble.on{opacity:1;scale:1;rotate:0deg}
+.bubble span{display:block}
+body.is-case .bubble{opacity:0}
+
+/* links: they light up, draw their underline in and their arrow moves */
+.go,.drow a{position:relative;display:inline-block;padding:1px 3px 3px;margin:0 -3px;border-radius:3px;
+  background-image:linear-gradient(currentColor,currentColor),linear-gradient(color-mix(in srgb,currentColor 18%,transparent),color-mix(in srgb,currentColor 18%,transparent));
+  background-repeat:no-repeat;background-position:3px 100%,0 0;background-size:calc(100% - 6px) 1.5px,0% 100%;
+  transition:background-size .45s cubic-bezier(.2,.8,.2,1),translate .25s cubic-bezier(.2,.8,.2,1);animation:link-in .9s cubic-bezier(.2,.8,.2,1) .45s both}
+.go:hover,.go:focus-visible,.drow a:hover,.drow a:focus-visible{background-size:calc(100% - 6px) 1.5px,100% 100%;translate:0 -1px}
+@keyframes link-in{from{background-size:0 1.5px,0% 100%}}
+.ar{display:inline-block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+a:hover .ar,a:focus-visible .ar{transform:translate(3px,-3px)}
+a.btn[download]:hover .ar{transform:translateY(3px)}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.32) 50%,transparent 70%);translate:-130% 0;transition:translate .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.btn:hover::after,.btn:focus-visible::after{translate:130% 0}
 
 /* lanyard badge */
 .badge{position:absolute;left:986px;top:-165px;width:582px;height:1030px;transform-origin:288px 0;z-index:5;pointer-events:none}
@@ -233,7 +284,7 @@ body.is-case .hint,body.busy .hint{visibility:hidden}
 .desc p{margin-top:calc(14*var(--n));font-size:calc(15*var(--n));line-height:1.36;font-weight:500;color:color-mix(in srgb,var(--desc-ink) 92%,transparent)}
 .desc .links{margin-top:calc(14*var(--n));display:flex;flex-direction:column;align-items:flex-start;gap:calc(8*var(--n))}
 .desc .links:empty{display:none}
-.desc .go{font-weight:700;font-size:calc(13*var(--n));letter-spacing:.03em;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.desc .go{font-weight:700;font-size:calc(13*var(--n));letter-spacing:.03em;color:var(--accent)}
 body.is-case .desc .go{pointer-events:auto}
 .desc .num{margin-top:calc(22*var(--n));font-size:calc(12*var(--n));letter-spacing:.16em;font-weight:700;color:color-mix(in srgb,var(--desc-ink) 70%,transparent)}
 
@@ -301,7 +352,7 @@ body.is-case .nav-case.prev.dim{opacity:.45}
 .drow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:11px 0 7px;border-bottom:1.5px dotted #333;font-size:14.5px;font-weight:600}
 .drow small{display:block;font-weight:500;color:#555;font-size:13px;margin-top:2px}
 .drow b{font-weight:700;text-align:right;white-space:nowrap}
-.drow a{border-bottom:1.5px solid currentColor}
+.drow a{font-weight:inherit}
 .drow button{font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--stage-800);margin-left:10px}
 .dz-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .dz-cta .btn{margin-top:0}
@@ -335,7 +386,12 @@ body.is-case .nav-case.prev.dim{opacity:.45}
   .stage.m-case::before{opacity:1}
   .frame .wm,.frame .script,.frame .badge{display:none}
   .m-only{display:block}
-  .callme{left:816px;top:140px;rotate:6deg;font-size:32px;height:62px;padding:0 26px}
+  .callme{left:492px;top:470px;rotate:-6deg;font-size:32px;height:62px;padding:0 26px}
+  .greet{display:none}
+  .bubble{translate:-50% -100%;transform-origin:50% 100%;border-radius:22px;font-size:28px;max-width:420px;padding:16px 22px}
+  .cv-m{display:inline-flex;position:absolute;left:520px;top:560px;z-index:6;align-items:center;gap:10px;height:58px;padding:0 24px;rotate:4deg;background:var(--accent);color:var(--nav-ink);font-weight:700;font-size:30px;letter-spacing:-.02em;box-shadow:0 4px 0 rgba(0,0,0,.18),0 8px 18px rgba(0,0,0,.2)}
+  .cv-m svg{width:24px;height:24px}
+  body.is-case .cv-m{pointer-events:none}
 
   .tag{font-size:13px;height:30px;padding:0 12px}
   .t1{left:12px;top:12px}
@@ -419,23 +475,42 @@ body.is-case .nav-case.prev.dim{opacity:.45}
       </linearGradient></defs>
       <text x="14" y="214" textLength="1412" lengthAdjust="spacingAndGlyphs" fill="url(#wmg)">KAUSTUBH</text>
     </svg>
-    <img class="cut" id="cut" src="/images/hero-cut.webp" alt="Kaustubh Deshmukh in a burgundy suit, holding a brick phone and a laptop" decoding="async" fetchpriority="high">
+    <canvas class="cut" id="cut" width="730" height="720" role="img" aria-label="An animated, illustrated Kaustubh in a burgundy suit who turns to follow your cursor"></canvas>
     <div class="badge pre" id="badge">
       <img alt="" id="badgeImg">
       <div class="card" aria-hidden="true">
         <h4>PRODUCT<br>CARD</h4>
         <span class="yr">2026</span>
-        <div class="role">AI PRODUCT MANAGER // BUILDER</div>
+        <div class="role">AI PRODUCT MANAGER // DV’S TATTVACO</div>
         <div class="ph"></div>
         <div class="row"><span>NAME</span><b>KAUSTUBH D.</b></div>
-        <div class="row"><span>FOCUS</span><b>AI PRODUCTS</b></div>
-        <div class="row"><span>IN</span><b>/KAUSTUBHD0022</b></div>
+        <div class="row"><span>ROLE</span><b>AI PRODUCT MANAGER</b></div>
+        <div class="row"><span>COMPANY</span><b>DV’S TATTVACO ORIGINALS</b></div>
+        <div class="row"><span>EXPERIENCE</span><b>5+ YEARS</b></div>
         <div class="row"><span>EMAIL</span><b>KAUSTUBHD0022@GMAIL.COM</b></div>
       </div>
-      <div class="hit" role="button" tabindex="0" aria-label="Open Kaustubh’s dossier: experience, education and about"></div>
+      <div class="hit" role="button" tabindex="0" aria-label="Open Kaustubh’s dossier: AI Product Manager at DV’s TattvaCo Originals, 5+ years of experience"></div>
     </div>
     <div class="script pre" id="script" aria-hidden="true">ai-product</div>
+    <div class="greet pre" id="greet">
+      <p class="hi" aria-hidden="true">Hey there, meet Kaustubh,<br>AI Product Manager &amp; 0→1 builder</p>
+      <p class="sr">Hey there, meet Kaustubh, AI Product Manager and 0 to 1 builder. Glad you stopped by. I take AI products from fuzzy idea to measured launch. So, what are we building?</p>
+      <p class="say" aria-hidden="true"><span id="sayText"></span><i class="caret" id="caret"></i></p>
+      <div class="pills">
+        <button class="pill" type="button" data-work data-say="Good call. Projects, PRDs and live AI demos, right this way.">Show me your work</button>
+        <button class="pill" type="button" data-open="sheetChat" data-say="Ask it anything. It knows my work inside out.">Ask my AI assistant</button>
+        <button class="pill" type="button" data-open="sheetAbout" data-say="5+ years of building 0→1. Want the short version?">Tell me about you</button>
+        <button class="pill" type="button" data-open="sheetTalk" data-say="Now we’re talking!">Let’s build something</button>
+        <a class="pill cv" href="/Kaustubh_Deshmukh_AI_PM_Resume_2026.pdf" download data-say="The 2026 edition. Hot off the press.">Download résumé <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1.5v6.5M3.2 5.6 6 8.4l2.8-2.8M2 10.5h8"/></svg></a>
+        <button class="pill ghost" type="button" id="copyMail" aria-label="Copy email address kaustubhd0022@gmail.com" data-say="Click to copy. I reply fast.">
+          <span class="lbl">Reach me: <u>kaustubhd0022@gmail.com</u></span><span class="ok">Email copied</span>
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><path d="M8.5 1.5h-6a1 1 0 0 0-1 1v6"/></svg>
+        </button>
+      </div>
+    </div>
     <div class="phone-hit" id="phoneHit" aria-hidden="true"></div>
+    <div class="bubble" id="bubble" aria-hidden="true"><span></span></div>
+    <a class="cv-m pre" id="cvM" href="/Kaustubh_Deshmukh_AI_PM_Resume_2026.pdf" download>résumé <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1.5v6.5M3.2 5.6 6 8.4l2.8-2.8M2 10.5h8"/></svg></a>
     <button class="callme pre" id="callme" type="button" aria-label="Ask my AI assistant"><span class="ring" aria-hidden="true">☎</span>call me</button>
     <img class="caseplate" id="caseplate" alt="" decoding="async">
     <div class="screen" id="screen">
@@ -554,8 +629,8 @@ const A = {
   casePlate: HX(CF + 'hf_20261204_135240_1f9d983c-0958-4d77-9e58-ccba9c43b525.png'),
   badge: HX(CF + 'hf_20261111_001143_65c037e6-0768-4b12-9f17-17be132ce16b.png', 1200)
 };
-/* where the camera pushes in: the centre of the laptop in his hand, in frame units */
-const LAPTOP = { x: 917, y: 449 };
+/* where the camera pushes in: his glasses, in frame units (updated as he is placed) */
+const LAPTOP = { x: 868, y: 340 };
 
 /* ================= refs ================= */
 const $ = id => document.getElementById(id);
@@ -564,7 +639,7 @@ const stage = $('stage'), frame = $('frame'), cut = $('cut'), vflash = $('vflash
       caseplate = $('caseplate'), screen = $('screen'), flash = $('flash'), screenHit = $('screenHit'),
       badge = $('badge'), wm = $('wm'), script = $('script'), hint = $('hint'), ticket = $('ticket'),
       desc = $('desc'), prevBtn = $('prev'), nextBtn = $('next'), mBadgeBox = $('mBadge'),
-      callme = $('callme'), chapsEl = $('chaps'), veil = $('veil');
+      callme = $('callme'), chapsEl = $('chaps'), veil = $('veil'), greet = $('greet'), bubble = $('bubble'), cvM = $('cvM');
 const navTags = [...document.querySelectorAll('#mainNav .tag')];
 const descKids = [...desc.children];
 
@@ -636,10 +711,10 @@ function build(i) {
     const d = it.doc, l = (it.links || [])[0];
     sc.innerHTML = `<div class="docw"><div class="page" data-scroll><div class="eb">Product requirements document</div><h3>${esc(d.title)}</h3><p class="sum">${esc(d.summary)}</p><div class="chips">${chipsHTML(d.tags)}</div>
       <div class="skel" aria-hidden="true">${'<i></i>'.repeat(9)}</div>
-      ${l ? `<a class="btn" href="${esc(l.href)}" target="_blank" rel="noopener">read on ${esc(d.host)} ↗</a>` : ''}</div></div>`;
+      ${l ? `<a class="btn" href="${esc(l.href)}" target="_blank" rel="noopener">read on ${esc(d.host)} <span class="ar">↗</span></a>` : ''}</div></div>`;
   } else if (it.type === 'pdf') {
     const d = it.pdf;
-    sc.innerHTML = `<div class="scr" data-scroll><div class="in">${d.logo ? `<div class="logo" style="background-image:url('${esc(d.logo)}')"></div>` : ''}<div class="eb">${esc(d.type)}</div><h3>${esc(d.project)}</h3><div class="chips"><span class="chip hot">${esc(d.framework)}</span></div><p class="lede">${esc(d.details)}</p><a class="btn light" href="${esc(d.src)}" target="_blank" rel="noopener">open the deck ↗</a></div></div>`;
+    sc.innerHTML = `<div class="scr" data-scroll><div class="in">${d.logo ? `<div class="logo" style="background-image:url('${esc(d.logo)}')"></div>` : ''}<div class="eb">${esc(d.type)}</div><h3>${esc(d.project)}</h3><div class="chips"><span class="chip hot">${esc(d.framework)}</span></div><p class="lede">${esc(d.details)}</p><a class="btn light" href="${esc(d.src)}" target="_blank" rel="noopener">open the deck <span class="ar">↗</span></a></div></div>`;
     s.classList.add('deck');
   } else if (it.type === 'pipeline') {
     sc.innerHTML = `<div class="scr" data-scroll><div class="in"><div class="eb">Multi-agent workflow</div><h3>AI Product Pipeline</h3><p class="lede">${esc(cap(strip(it.text)))}</p>
@@ -871,6 +946,22 @@ function fitHero(p) {
   const vb = Math.min(810, (H - p.y) / p.s);
   badge.style.top = Math.min(-165, vb - 56 / p.s - 935) + 'px';
   script.style.left = (vl + pad + 70) + 'px';
+  /* greeting on the left; he stands between it and the badge, feet on the visible bottom */
+  const cardL = parseFloat(badge.style.left) + 172;
+  const gL = vl + pad + 66, gW = Math.min(440, Math.max(330, (cardL - gL) * .42));
+  greet.style.left = gL + 'px'; greet.style.width = gW + 'px';
+  greet.style.top = Math.max(280, vb - 80 - greet.offsetHeight) + 'px';
+  const k = Math.min(1, Math.max(.82, (cardL + 90 - gL - gW) / 705));   /* the badge may hang over his far shoulder */
+  placeKid(gL + gW + 14 + 705 * k / 2, vb + 4, k);
+}
+/* person centre sits at .4966 of the crop width; the glasses at about 29% of its height */
+function placeKid(cx, bottom, k) {
+  const w = 730 * k, h = 720 * k;   /* frame size: KW × KH */
+  cut.style.width = w + 'px'; cut.style.height = h + 'px';
+  cut.style.left = (cx - w * .4966) + 'px'; cut.style.top = (bottom - h) + 'px';
+  LAPTOP.x = cx; LAPTOP.y = bottom - h + h * .29;
+  if (isMob()) { bubble.style.left = cx + 'px'; bubble.style.top = (bottom - h + 6 * k) + 'px'; }
+  else { bubble.style.left = (cx - 120 * k) + 'px'; bubble.style.top = (bottom - h + 70 * k) + 'px'; }
 }
 function place(m) {
   const mob = isMob();
@@ -883,7 +974,7 @@ function place(m) {
   frame.classList.toggle('m-fade', mob);
   const cs = m === 'case' ? p.s : pose('case').s;
   frame.style.setProperty('--z', Math.max(1, .74 / cs));
-  if (mob) root.style.setProperty('--mbs', mBadgeBox.offsetWidth / 582);
+  if (mob) { root.style.setProperty('--mbs', mBadgeBox.offsetWidth / 582); if (m === 'hero') placeKid(776, 794, 1.05); }
   else if (m === 'hero') fitHero(p);
   poseMode = m;
 }
@@ -904,7 +995,7 @@ function fillItem(i) {
   it.rows.forEach((r, k) => { $('r' + k).textContent = r; });
   $('dKey').textContent = it.key;
   $('dText').textContent = it.text;
-  $('dLinks').innerHTML = (it.links || []).map(l => `<a class="go" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('');
+  $('dLinks').innerHTML = (it.links || []).map(l => `<a class="go" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} <span class="ar">↗</span></a>`).join('');
   $('dNum').textContent = CH[it.chap].label.toUpperCase() + ' · ' + pad2(it.k + 1) + ' / ' + pad2(it.of);
   prevBtn.classList.toggle('dim', i === 0);
   chapBtns.forEach((b, c) => b.setAttribute('aria-current', String(c === it.chap)));
@@ -939,12 +1030,128 @@ badges.forEach(b => {
   hit.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet('sheetAbout'); } });
 });
 
+/* ================= animated Kaustubh ================= 
+   48 cut-out frames: he starts looking up and over to his left (your right), thinking,
+   and ends facing you. After a short intro the cursor picks the frame: move it to his
+   right and upward and he looks over at it; anywhere else he faces you. */
+const KN = 48, KW = 730, KH = 720, kctx = cut.getContext('2d'), kimg = [];
+let kCur = RM ? KN - 1 : 0, kTarget = kCur, kRaf = 0, kFollow = false;
+const kload = i => new Promise(res => {
+  const im = new Image();
+  im.onload = () => { kimg[i] = im; if (Math.round(kCur) === i || Math.floor(kCur) === i) kdraw(kCur); res(); };
+  im.onerror = res;
+  im.src = `/hero/k${pad2(i)}.webp`;
+});
+function kdraw(f) {
+  const a = Math.floor(f), b = Math.min(KN - 1, a + 1), t = f - a;
+  if (!kimg[a]) return;
+  kctx.clearRect(0, 0, KW, KH);
+  kctx.globalAlpha = 1; kctx.drawImage(kimg[a], 0, 0);
+  if (t > .02 && kimg[b]) { kctx.globalAlpha = t; kctx.drawImage(kimg[b], 0, 0); kctx.globalAlpha = 1; }
+}
+function ktick() {
+  kRaf = 0;
+  const d = kTarget - kCur;
+  kCur = Math.abs(d) < .02 ? kTarget : kCur + d * .12;
+  kdraw(kCur);
+  if (kCur !== kTarget) kRaf = requestAnimationFrame(ktick);
+}
+const kgo = f => { kTarget = Math.max(0, Math.min(KN - 1, f)); if (!kRaf) kRaf = requestAnimationFrame(ktick); };
+const kFirst = kload(kCur);
+const kAll = kFirst.then(() => Promise.all([...Array(KN).keys()].map(i => kimg[i] ? null : kload(i))));
+/* intro: from the thinking pose round to face you, then hand over to the cursor */
+function kIntro() {
+  if (RM) return;
+  const t0 = performance.now(), D = 2200;
+  const step = now => {
+    const p = Math.min(1, (now - t0) / D), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    kCur = kTarget = e * (KN - 1); kdraw(kCur);
+    if (p < 1) requestAnimationFrame(step); else { kFollow = true; say('Oh, hi! I’m Kaustubh.', { force: true, hold: 3000 }); armIdle(); }
+  };
+  requestAnimationFrame(step);
+}
+function kAim(x, y) {
+  const r = cut.getBoundingClientRect();
+  if (!r.width) return;
+  const fx = r.left + r.width * .47, fy = r.top + r.height * .28;
+  const f = Math.max(0, Math.min(1, (x - fx) / (innerWidth * .36) * .85 + (fy - y) / (innerHeight * .5) * .35));
+  kgo((1 - f) * (KN - 1));
+}
+/* ---- what he says, depending on what your cursor does ----
+   One line at a time; a line he has just said waits a while before he repeats it. */
+const sayText = bubble.firstElementChild, said = {};
+let sayHide = 0, sayAt = 0, idleT = 0, idleN = 0, lastP = null, fastRun = 0, zone = '';
+/* force: may cut in on the current line. again: how long before he will repeat this one. */
+function say(msg, { force = false, hold = 2800, again = 15000 } = {}) {
+  if (RM || mode !== 'hero' || sheet || !kFollow) return;
+  const now = performance.now();
+  if (again && now - (said[msg] || -1e9) < again) return;
+  if (!force && now - sayAt < 1200) return;
+  sayAt = now; said[msg] = now;
+  if (sayText.textContent !== msg || !bubble.classList.contains('on')) {
+    sayText.textContent = msg;
+    bubble.classList.remove('on'); void bubble.offsetWidth; bubble.classList.add('on');
+  }
+  clearTimeout(sayHide); sayHide = setTimeout(() => bubble.classList.remove('on'), hold);
+}
+const IDLE = ['Still there? Pick a button, I don’t bite.', 'Psst… the résumé button is right there.', 'I could do this all day. Scroll down to see my work?'];
+function armIdle() {
+  clearTimeout(idleT);
+  idleT = setTimeout(() => { say(IDLE[idleN++ % IDLE.length], { hold: 3600 }); armIdle(); }, 7000);
+}
+addEventListener('pointermove', e => {
+  if (!(kFollow && mode === 'hero' && !sheet)) return;
+  kAim(e.clientX, e.clientY);
+  armIdle();
+  /* speed: a quick whip of the mouse gets a reaction */
+  const now = performance.now();
+  if (lastP) {
+    const dt = now - lastP.t, v = Math.hypot(e.clientX - lastP.x, e.clientY - lastP.y) / Math.max(dt, 1);
+    fastRun = v > 2.6 ? fastRun + dt : 0;
+    if (fastRun > 140) { say('Whoa, easy! Speed-running my portfolio?', { force: true }); fastRun = 0; }
+  }
+  lastP = { x: e.clientX, y: e.clientY, t: now };
+  /* poking his face */
+  const r = cut.getBoundingClientRect();
+  const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+  const z = fx > .3 && fx < .68 && fy > .04 && fy < .46 ? 'face' : e.target.closest && e.target.closest('.badge') ? 'badge' : '';
+  if (z !== zone) {
+    zone = z;
+    if (z === 'face') say('Hey, that’s my face! Try the buttons instead.', { force: true, again: 8000 });
+    /* looking up at the badge */
+    if (z === 'badge') say('That’s my product card. Click it for the full story.', { force: true, again: 8000 });
+  }
+}, { passive: true });
+greet.addEventListener('pointerover', e => { const b = e.target.closest('[data-say]'); if (b && kFollow) say(b.dataset.say, { force: true, again: 0 }); });
+greet.addEventListener('focusin', e => { const b = e.target.closest('[data-say]'); if (b && kFollow) say(b.dataset.say, { force: true, again: 0 }); });
+document.addEventListener('click', e => {
+  if (e.target.closest('a.pill.cv, #cvM')) setTimeout(() => say('Thanks! Hope you like what you read.', { force: true }), 120);
+});
+root.addEventListener('pointerleave', () => { if (!kFollow) return; kgo(KN - 1); say('Leaving already? Grab my résumé first!', { force: true, hold: 3800 }); });
+
+/* typed greeting */
+const SAY = 'Glad you stopped by. I take AI products from fuzzy idea to measured launch. So, what are we building?';
+function typeGreeting() {
+  const el = $('sayText'), caret = $('caret');
+  let i = 0;
+  const iv = setInterval(() => {
+    el.textContent = SAY.slice(0, ++i);
+    if (i >= SAY.length) { clearInterval(iv); setTimeout(() => caret.classList.add('off'), 1200); }
+  }, 34);
+}
+$('copyMail').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText('kaustubhd0022@gmail.com'); } catch (err) { location.href = 'mailto:kaustubhd0022@gmail.com'; return; }
+  b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1800);
+  say('Copied! Talk soon.', { force: true });
+});
+
 /* ================= entrance ================= */
 function entrance() {
   if (root.dataset.in) return;
   root.dataset.in = '1';
   document.querySelectorAll('.pre').forEach(e => e.classList.remove('pre'));
-  if (RM) return;
+  if (RM) { greet.classList.add('ready'); $('sayText').textContent = SAY; $('caret').classList.add('off'); return; }
   navTags.forEach((t, i) => from(t,
     [{ opacity: 0, transform: 'translateY(-40px) rotate(-4deg)' }, { opacity: 1, transform: 'none' }],
     { duration: 700, delay: 120 + i * 80, easing: 'cubic-bezier(.3,1.5,.5,1)' }));
@@ -964,12 +1171,13 @@ function entrance() {
   });
   from(callme, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 600, delay: 1500, easing: 'cubic-bezier(.3,1.5,.5,1)' });
   from(hint, [{ opacity: 0 }, { opacity: .85 }], { duration: 600, delay: 1800 });
+  from(cvM, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 600, delay: 1700, easing: 'cubic-bezier(.3,1.5,.5,1)' });
+  from(greet, [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 800, delay: 700 });
+  setTimeout(() => greet.classList.add('ready'), 1300);
+  setTimeout(typeGreeting, 1200);
+  kAll.then(() => setTimeout(kIntro, 450));
 }
-const heroReady = new Promise(r => {
-  if (cut.complete && cut.naturalWidth) r();
-  cut.addEventListener('load', r, { once: true });
-  cut.addEventListener('error', r, { once: true });
-});
+const heroReady = kFirst;
 Promise.race([Promise.all([document.fonts.ready, heroReady]), wait(2500)])
   .then(() => requestAnimationFrame(() => { place(poseMode); entrance(); }));
 setTimeout(entrance, 4000);
@@ -996,7 +1204,8 @@ function stopShot(s) {
 /* ================= hero out / in ================= */
 function heroOut() {
   wms.forEach(w => to(w, [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-40px)' }], { duration: T(380), easing: OUT }, { opacity: '0' }));
-  [...scripts, callme].forEach(s => to(s, [{ opacity: 1 }, { opacity: 0 }], { duration: T(380), easing: OUT }, { opacity: '0' }));
+  bubble.classList.remove('on');
+  [...scripts, callme, greet, cvM].forEach(s => to(s, [{ opacity: 1 }, { opacity: 0 }], { duration: T(380), easing: OUT }, { opacity: '0' }));
   badges.forEach(b => {
     stopSway(b);
     to(b, [{ opacity: 1, transform: 'translateY(0) rotate(0deg)' }, { opacity: 0, transform: 'translateY(-110%) rotate(-6deg)' }], { duration: T(380), easing: OUT }, { opacity: '0' });
@@ -1006,6 +1215,9 @@ function heroIn() {
   wms.forEach(w => from(w, [{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: T(700) }, { opacity: '' }));
   scripts.forEach(s => from(s, [{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }], { duration: T(700), delay: T(250), easing: 'cubic-bezier(.5,0,.3,1)' }, { opacity: '' }));
   from(callme, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1)' }], { duration: T(500), delay: T(500), easing: 'cubic-bezier(.3,1.5,.5,1)' }, { opacity: '' });
+  from(greet, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: T(600), delay: T(350) }, { opacity: '' });
+  from(cvM, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1)' }], { duration: T(500), delay: T(650), easing: 'cubic-bezier(.3,1.5,.5,1)' }, { opacity: '' });
+  setTimeout(() => say('Welcome back!', { force: true }), T(1100));
   badges.forEach(b => {
     const a = from(b, [
       { opacity: 0, transform: 'translateY(-110%) rotate(6deg)' },
@@ -1136,7 +1348,7 @@ const chevron = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path 
 function directHTML() {
   return `<div class="drow"><span>Email</span><b><a href="mailto:${esc(P.email)}">${esc(P.email)}</a><button type="button" data-copy="${esc(P.email)}">copy</button></b></div>
     <div class="drow"><span>Phone</span><b><a href="${esc(P.phoneHref)}">${esc(P.phone)}</a></b></div>
-    <div class="drow"><span>LinkedIn</span><b><a href="${esc(P.linkedin)}" target="_blank" rel="noopener">${esc(String(P.linkedin || '').replace(/^https?:\/\//, ''))} ↗</a></b></div>`;
+    <div class="drow"><span>LinkedIn</span><b><a href="${esc(P.linkedin)}" target="_blank" rel="noopener">${esc(String(P.linkedin || '').replace(/^https?:\/\//, ''))} <span class="ar">↗</span></a></b></div>`;
 }
 $('aboutBody').innerHTML = `
   <div class="dz-top">
@@ -1154,7 +1366,7 @@ $('aboutBody').innerHTML = `
   ${(C.certifications || []).map(c => `<div class="drow"><span>${esc(c.title)}</span><b>${esc(c.issuer)}</b></div>`).join('')}
   <h3 class="dz-h">Reach me</h3>
   ${directHTML()}
-  <div class="dz-cta"><button class="btn" type="button" data-open="sheetTalk">let’s talk</button><button class="btn ghost" type="button" data-open="sheetChat">☎ ask my AI</button><button class="btn ghost" type="button" data-work>see the work →</button></div>`;
+  <div class="dz-cta"><a class="btn" href="/Kaustubh_Deshmukh_AI_PM_Resume_2026.pdf" download>download résumé <span class="ar">↓</span></a><button class="btn ghost" type="button" data-open="sheetTalk">let’s talk</button><button class="btn ghost" type="button" data-open="sheetChat">☎ ask my AI</button><button class="btn ghost" type="button" data-work>see the work →</button></div>`;
 $('talkDirect').innerHTML = directHTML() + `<div class="dz-cta"><button class="btn ghost" type="button" data-open="sheetChat">☎ ask my AI instead</button></div>`;
 
 let lastFocus = null;
