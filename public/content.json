@@ -3,7 +3,7 @@
     "name": "Kaustubh Deshmukh",
     "short": "KAUSTUBH",
     "role": "AI Product Manager & 0-to-1 Product Builder",
-    "location": "Pune, India · Available for 0-1 projects",
+    "location": "Mumbai, India · Available for 0-1 projects",
     "photo": "/images/profile.jpg",
     "email": "kaustubhd0022@gmail.com",
     "phone": "+91-9002737771",
@@ -15,7 +15,7 @@
 
   "metrics": [
     { "value": "5+", "label": "Live Prototypes", "note": "Shipped AI-native applications from concept to cloud." },
-    { "value": "4+", "label": "Years 0-to-1 Exp", "note": "Founding PM experience scaling startups from zero." },
+    { "value": "5+", "label": "Years Experience", "note": "Founder and founding-PM roles since 2021; now AI Product Manager at DV’s TattvaCo." },
     { "value": "30+", "label": "User Interviews", "note": "Deep qualitative research driving product decisions." },
     { "value": "5", "label": "AI Agents Deployed", "note": "Multi-agent orchestration pipelines for automation." }
   ],
@@ -156,7 +156,7 @@
           "key": "// wash on wheels",
           "text": "— a doorstep car-wash booking flow and real-time ops dashboard prototype built with AI.",
           "cover": { "eyebrow": "Wash On Wheels", "title": "WashWise AI", "tags": ["React", "Supabase", "AI Ops"], "stat": "Operations Prototype" },
-          "links": [{ "label": "open live prototype", "href": "https://washwise-ai-drive.lovable.app/" }]
+          "links": [{ "label": "open live prototype", "href": "https://washwise-ai-drive.lovable.app/" }, { "label": "read the case study", "href": "https://washonwheelcasestudy.lovable.app/" }]
         }
       ]
     },
@@ -176,7 +176,7 @@
             "impact": "Predicted +12% increase in session length and -5% churn reduction.",
             "metrics": ["+12% Session Length", "-5% Churn"]
           },
-          "links": []
+          "links": [{ "label": "open the working prototype", "href": "https://smartcleanup2.lovable.app/" }]
         },
         {
           "type": "study", "title": "ZOMATO REVIEWS",
@@ -190,7 +190,7 @@
             "impact": "Increased review completion rate by 22% during pilot phase.",
             "metrics": ["+22% Completion Rate", "30% Faster Reviewing"]
           },
-          "links": []
+          "links": [{ "label": "read the case study", "href": "https://nextleap.app/portfolio/kaustubh-deshmukh/view-all" }, { "label": "read the prd", "href": "https://doc.clickup.com/9016458204/d/8cpreyw-56/product-requirements-doc" }, { "label": "open the deck", "href": "/Milestone--1Final-c7285664-8b23-40b9-b1e1-1f3633ae3406.pdf" }]
         },
         {
           "type": "study", "title": "AI IN GAMING ADS",
@@ -204,7 +204,7 @@
             "impact": "Improved Ad-Recall by 40% and developer revenue by 18%.",
             "metrics": ["+40% Ad-Recall", "+18% Revenue"]
           },
-          "links": []
+          "links": [{ "label": "read the full analysis", "href": "https://nextleap.app/portfolio/kaustubh-deshmukh/view-all" }]
         },
         {
           "type": "study", "title": "VILLAGE IMAGES",
