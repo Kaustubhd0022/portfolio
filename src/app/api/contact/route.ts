@@ -1,8 +1,10 @@
 import { NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabase'
+import { ownerEmail, visitorEmail, type Mail } from '@/lib/contactEmails'
 
 /*
- * "Let's talk" form → email to Kaustubh (via Resend's REST API) + Supabase backup.
+ * "Let's talk" form → lead email to Kaustubh + ticket auto-reply to the visitor
+ * (via Resend's REST API), with Supabase as a backup. Templates: src/lib/contactEmails.ts
  *
  * Env:
  *   RESEND_API_KEY  required to send email (https://resend.com/api-keys)
@@ -15,29 +17,16 @@ const TO = process.env.CONTACT_TO || 'connect@kdeshmukh.work'
 const FROM = process.env.CONTACT_FROM || 'Portfolio <onboarding@resend.dev>'
 const FALLBACK = `Couldn’t send right now. Please email ${TO} directly.`
 
-const esc = (s: string) =>
-  s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
-
-async function sendMail(email: string, message: string) {
+async function send(mail: Mail, to: string, replyTo: string) {
   const key = process.env.RESEND_API_KEY
   if (!key) {
     console.warn('[contact] RESEND_API_KEY is not set; email not sent')
     return false
   }
-  const when = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from: FROM,
-      to: [TO],
-      reply_to: email,
-      subject: `Portfolio: new message from ${email}`,
-      text: `From: ${email}\nSent: ${when} IST\n\n${message || '(no message)'}\n\nReply to this email to answer them directly.`,
-      html: `<p><b>From:</b> <a href="mailto:${esc(email)}">${esc(email)}</a><br><b>Sent:</b> ${esc(when)} IST</p>
-<p style="white-space:pre-wrap">${esc(message || '(no message)')}</p>
-<p style="color:#888">Reply to this email to answer them directly.</p>`,
-    }),
+    body: JSON.stringify({ from: FROM, to: [to], reply_to: replyTo, ...mail }),
   })
   if (!r.ok) console.error('[contact] Resend error', r.status, await r.text().catch(() => ''))
   return r.ok
@@ -68,10 +57,15 @@ export async function POST(req: Request) {
       console.warn('[contact] Supabase backup failed:', dbErr)
     }
 
-    const sent = await sendMail(email, message).catch(err => {
-      console.error('[contact] send failed:', err)
+    const lead = { email, message, date: new Date() }
+    const sent = await send(ownerEmail(lead), TO, email).catch(err => {
+      console.error('[contact] lead email failed:', err)
       return false
     })
+    // the auto-reply is a courtesy: only send it once the lead itself got through
+    if (sent) {
+      await send(visitorEmail(lead), email, TO).catch(err => console.error('[contact] auto-reply failed:', err))
+    }
 
     if (!sent && !saved) return NextResponse.json({ error: FALLBACK }, { status: 502 })
 
