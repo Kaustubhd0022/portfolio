@@ -10,7 +10,7 @@ export async function POST(req: Request) {
     const { query } = await req.json();
 
     const completion = await groq.chat.completions.create({
-      model: "llama-3.3-70b-versatile", // We can use llama3-8b-8192 or llama-3.3-70b-versatile
+      model: "openai/gpt-oss-120b", // llama-3.3-70b-versatile was retired by Groq
       messages: [
         {
           role: "system",
