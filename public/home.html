@@ -591,6 +591,7 @@ body.is-case .nav-case.prev.dim{opacity:.45}
     <form id="talkForm" novalidate>
       <label class="fld">your email<input type="email" name="email" autocomplete="email" required placeholder="you@company.com"></label>
       <label class="fld">what are you working on?<textarea name="message" rows="4" placeholder="A line or two about the product, the problem or the role"></textarea></label>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <button class="btn" type="submit">send message</button>
       <p class="status" id="talkStatus" role="status"></p>
     </form>
@@ -1423,11 +1424,11 @@ $('talkForm').addEventListener('submit', async e => {
   if (!/^\S+@\S+\.\S+$/.test(email)) { st.className = 'status err'; st.textContent = 'Please add a valid email address.'; f.email.focus(); return; }
   btn.disabled = true; btn.textContent = 'sending…'; st.className = 'status'; st.textContent = '';
   try {
-    const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, message }) });
+    const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, message, website: f.website.value }) });
     const d = await r.json().catch(() => ({}));
     if (r.ok && d.success) { st.className = 'status ok'; st.textContent = d.message || 'Message received! Kaustubh will respond within 24 hours.'; f.reset(); }
-    else { st.className = 'status err'; st.textContent = d.error || 'Unable to submit right now. Please email kaustubhd0022@gmail.com directly.'; }
-  } catch (err) { st.className = 'status err'; st.textContent = 'Network error. Please email kaustubhd0022@gmail.com directly.'; }
+    else { st.className = 'status err'; st.textContent = d.error || 'Unable to submit right now. Please email connect@kdeshmukh.work directly.'; }
+  } catch (err) { st.className = 'status err'; st.textContent = 'Network error. Please email connect@kdeshmukh.work directly.'; }
   btn.disabled = false; btn.textContent = 'send message';
 });
 
