@@ -76,7 +76,7 @@ export const Navbar = () => {
       )}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <Link href="/" className="group flex items-center gap-2" aria-label="Kaustubh Deshmukh Home">
+        <Link href="/classic" className="group flex items-center gap-2" aria-label="Kaustubh Deshmukh Home">
           <div className="w-8 h-8 rounded-lg bg-accent-orange flex items-center justify-center font-bold text-black text-lg transition-transform group-hover:rotate-12">
             K
           </div>
