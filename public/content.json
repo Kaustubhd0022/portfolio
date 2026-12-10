@@ -111,9 +111,19 @@
       "label": "projects",
       "items": [
         {
+          "type": "shot", "title": "LILA MAPS", "star": true,
+          "rows": ["★ STAR PROJECT · LILA GAMES", "REACT · DUCKDB-WASM · PLOTLY", "5 DAYS · 3 MAPS · AI ASSISTANT"],
+          "key": "// lila maps · player journeys",
+          "wall": { "cap": "lila maps — built for LILA Games’ level designers", "problem": "Raw telemetry, no way to see the map", "label": "the build", "win": "Paths, heatmaps & match replay" },
+          "text": "— a browser tool for LILA BLACK’s level designers: player paths, kills, loot and storm deaths on the real minimap, humans vs bots, match playback, heatmaps and an AI design assistant.",
+          "img": "/projects/lila_maps_live.jpg",
+          "links": [{ "label": "open the live tool", "href": "https://player-journey-visualization.vercel.app/?map=AmbroseValley&date=February_14&segment=all&hmode=kill&hshow=true&paths=true&markers=true&events=Kill%2CBotKill%2CKilled%2CBotKilled%2CLoot%2CKilledByStorm" }]
+        },
+        {
           "type": "shot", "title": "NOMADAI",
           "rows": ["AI TRAVEL COMPANION", "NEXT.JS · OPENAI · MAPS", "+20% CONVERSION"],
           "key": "// nomadai",
+          "wall": { "cap": "nomadai — live prototype ✓", "problem": "Trip planning = hours of open tabs", "label": "the metric", "win": "+20% conversion" },
           "text": "— an AI travel companion that turns your vibe and budget into a personal itinerary.",
           "img": "/projects/nomadai_thumb_1773821912714.png",
           "links": [{ "label": "open live prototype", "href": "https://venerable-gelato-7c94a5.netlify.app/auth" }]
@@ -122,6 +132,7 @@
           "type": "shot", "title": "SMART CLEANUP",
           "rows": ["STREAMING RETENTION", "PYTHON · LLAMA-3 · REACT", "+15% MONTH-1 RETENTION"],
           "key": "// netflix smart cleanup",
+          "wall": { "cap": "smart cleanup — live prototype ✓", "problem": "A cluttered “continue watching” row", "label": "the metric", "win": "+15% month-1 retention" },
           "text": "— an AI curator that tidies your “continue watching” row so the next show is easy to pick.",
           "img": "/projects/netflix_cleanup_thumb_1773821929708.png",
           "links": [{ "label": "open live prototype", "href": "https://smartcleanup2.lovable.app/" }]
@@ -130,6 +141,7 @@
           "type": "shot", "title": "SEED TO PLATE",
           "rows": ["FOODTECH SUPPLY CHAIN", "POSTGRES · NODE · STATSMODEL", "−40% FOOD WASTE"],
           "key": "// seed to plate",
+          "wall": { "cap": "seed to plate — live prototype ✓", "problem": "Guesswork inventory, wasted food", "label": "the metric", "win": "−40% food waste" },
           "text": "— supply-chain optimisation for food tech, with predictive AI for inventory management.",
           "img": "/projects/seed_to_plate_thumb_1773822280707.png",
           "links": [{ "label": "open live prototype", "href": "https://lovable.dev/projects/4dc8b725-236b-4493-b59c-2a0644fd0c0d" }]
@@ -138,22 +150,16 @@
           "type": "shot", "title": "WEDDING AI",
           "rows": ["MULTI-AGENT PLANNER", "LANGCHAIN · NEXT.JS · SUPABASE", "100+ TASKS MANAGED"],
           "key": "// ai wedding orchestrator",
+          "wall": { "cap": "wedding ai — 100+ tasks, zero panic", "problem": "Indian weddings: 100+ moving parts", "label": "the scale", "win": "100+ tasks managed" },
           "text": "— a multi-agent system that plans complex Indian weddings and keeps 100+ tasks in step.",
           "img": "/projects/wedding_orchestrator_thumb_1773822349661.png",
           "links": [{ "label": "open live prototype", "href": "https://timely-ai-wedding-planner-grgi.vercel.app/app" }]
         },
         {
-          "type": "shot", "title": "LILA BLACK",
-          "rows": ["PLAYER JOURNEY TOOL", "NEXT.JS · PLOTLY · PYTHON", "LIVE PLAYER ANALYTICS"],
-          "key": "// lila black",
-          "text": "— an AI-enabled player-journey tool that turns telemetry into spatial insights for level designers.",
-          "img": "/projects/lila_black_thumb.png",
-          "links": [{ "label": "open live prototype", "href": "https://player-journey-visualization.vercel.app/?map=AmbroseValley&date=February_14&segment=human&hmode=kill&hshow=true&paths=false&markers=true&events=Kill%2CBotKill%2CKilled%2CBotKilled%2CLoot%2CKilledByStorm" }]
-        },
-        {
           "type": "cover", "title": "WASHWISE AI",
           "rows": ["DOORSTEP CAR-WASH OPS", "REACT · SUPABASE · AI OPS", "OPERATIONS PROTOTYPE"],
           "key": "// wash on wheels",
+          "wall": { "cap": "wash on wheels — ops prototype", "problem": "Doorstep washes run on calls & chaos", "label": "the build", "win": "Booking + live ops dashboard" },
           "text": "— a doorstep car-wash booking flow and real-time ops dashboard prototype built with AI.",
           "cover": { "eyebrow": "Wash On Wheels", "title": "WashWise AI", "tags": ["React", "Supabase", "AI Ops"], "stat": "Operations Prototype" },
           "links": [{ "label": "open live prototype", "href": "https://washwise-ai-drive.lovable.app/" }, { "label": "read the case study", "href": "https://washonwheelcasestudy.lovable.app/" }]
@@ -168,6 +174,7 @@
           "type": "study", "title": "NETFLIX 2.0",
           "rows": ["STREAMING RETENTION", "+12% SESSION LENGTH", "−5% CHURN"],
           "key": "// netflix continue watching 2.0",
+          "wall": { "cap": "netflix 2.0 — beating decision fatigue", "problem": "“What do I watch?” → churn", "label": "the metric", "win": "+12% session length (predicted)" },
           "text": "— rethinking the continue-watching tray to beat decision fatigue.",
           "study": {
             "eyebrow": "Streaming Retention & Personalization", "title": "Netflix Continue Watching 2.0",
@@ -182,6 +189,7 @@
           "type": "study", "title": "ZOMATO REVIEWS",
           "rows": ["USER FEEDBACK LOOPS", "+22% COMPLETION RATE", "30% FASTER REVIEWING"],
           "key": "// zomato review enhancement",
+          "wall": { "cap": "zomato reviews — finish the review", "problem": "Few diners write text reviews", "label": "the metric", "win": "+22% completion rate" },
           "text": "— making reviews easier to finish and more useful to read.",
           "study": {
             "eyebrow": "Improving User Feedback Loops", "title": "Zomato Tool Review Enhancement",
@@ -196,6 +204,7 @@
           "type": "study", "title": "AI IN GAMING ADS",
           "rows": ["CONTEXTUAL MONETIZATION", "+40% AD-RECALL", "+18% REVENUE"],
           "key": "// ai in gaming advertising",
+          "wall": { "cap": "gaming ads — read the game", "problem": "Ads that break the game", "label": "the metric", "win": "+40% ad recall" },
           "text": "— native ads that read the game instead of breaking it.",
           "study": {
             "eyebrow": "Contextual Monetization Strategy", "title": "AI in Gaming Advertising",
@@ -210,6 +219,7 @@
           "type": "study", "title": "VILLAGE IMAGES",
           "rows": ["AI DATA ACQUISITION · JOSH TALKS", "1,000 IMAGES / VILLAGE", "< 30S SUBMISSION"],
           "key": "// village image collection",
+          "wall": { "cap": "village images — offline-first", "problem": "No hyper-local Indian datasets", "label": "the scale", "win": "1,000 images / village" },
           "text": "— collecting hyper-local Indian datasets from remote villages, offline-first.",
           "study": {
             "eyebrow": "AI Data Acquisition (Josh Talks)", "title": "Village Image Collection Platform",
@@ -227,6 +237,7 @@
           "type": "study", "title": "TRANSCRIBER QC",
           "rows": ["FRAUD PREVENTION · JOSH TALKS", "< 2% ERROR RATE", "SHADOW BAN SYSTEM"],
           "key": "// transcriber quality detection",
+          "wall": { "cap": "transcriber qc — catch the cheats", "problem": "Copied & impossible-speed transcripts", "label": "the metric", "win": "< 2% error rate" },
           "text": "— catching copied and impossible-speed transcripts before they pollute the data.",
           "study": {
             "eyebrow": "Fraud Prevention & QC (Josh Talks)", "title": "Transcriber Quality Detection",
@@ -241,6 +252,7 @@
           "type": "study", "title": "VOICE AI EVALS",
           "rows": ["STANDARDIZED FRAMEWORK · JOSH TALKS", "Κ > 0.7 AGREEMENT", "2–4 MIN EVAL TIME"],
           "key": "// voice ai evaluation system",
+          "wall": { "cap": "voice ai evals — judge it fairly", "problem": "Subjective voice-agent reviews", "label": "the metric", "win": "κ > 0.7 agreement" },
           "text": "— an objective way to judge multilingual voice-agent conversations.",
           "study": {
             "eyebrow": "Standardized Framework (Josh Talks)", "title": "Voice AI Evaluation System",
@@ -261,6 +273,7 @@
           "type": "doc", "title": "FARM TO TABLE",
           "rows": ["ZOMATO · SUPPLY CHAIN", "LOGISTICS · B2B", "PRD · NOTION"],
           "key": "// farm-to-table (zomato)",
+          "wall": { "cap": "farm-to-table — the prd", "problem": "Fresh produce, messy logistics", "label": "the scope", "win": "B2B logistics for restaurants" },
           "text": "— streamlining the fresh-produce supply chain for restaurant partners through optimised logistics.",
           "doc": { "title": "Farm-to-Table (Zomato)", "summary": "Streamlining fresh produce supply chain for restaurant partners through optimized logistics.", "tags": ["Supply Chain", "Logistics", "B2B"], "host": "Notion" },
           "links": [{ "label": "read the full prd", "href": "https://www.notion.so/Food-Delivery-App-Zomato-Local-Farm-to-Table-Discovery-306adbcfef94806cbb52d7c92ac8d2b7" }]
@@ -269,6 +282,7 @@
           "type": "doc", "title": "NOMADAI PRD",
           "rows": ["V2.0 · AI TRAVEL", "MULTI-AGENT · BOOKING", "PRD · NOTION"],
           "key": "// nomadai prd v2.0",
+          "wall": { "cap": "nomadai v2.0 — the prd", "problem": "Scaling past a single AI agent", "label": "the scope", "win": "Multi-agent + live booking" },
           "text": "— scaling the AI travel companion with multi-agent orchestration and real-time booking flows.",
           "doc": { "title": "NomadAI PRD v2.0", "summary": "Scaling the AI travel companion with multi-agent orchestration and real-time booking flows.", "tags": ["AI", "Multi-Agent", "Travel"], "host": "Notion" },
           "links": [{ "label": "read the full prd", "href": "https://www.notion.so/NomadAI_PRD_v2-0_Final-318adbcfef9480a4a8dbc4beaa6acf06" }]
@@ -277,6 +291,7 @@
           "type": "doc", "title": "COD ZOMBIES",
           "rows": ["MOBILE GAME", "GAMING · UX · ENGAGEMENT", "PRD · NOTION"],
           "key": "// cod zombies mobile game",
+          "wall": { "cap": "cod zombies — the prd", "problem": "Keep survivors playing (and paying)", "label": "the scope", "win": "Levels, progression, monetisation" },
           "text": "— level design, progression mechanics and monetisation for survival mobile gaming.",
           "doc": { "title": "COD Zombies Mobile Game", "summary": "Deep dive into level design, progression mechanics, and monetization for survival mobile gaming.", "tags": ["Gaming", "UX", "Engagement"], "host": "Notion" },
           "links": [{ "label": "read the full prd", "href": "https://www.notion.so/New-COD-Zombies-style-mobile-game-2f8adbcfef948095b7b8db20a489b55a" }]
@@ -285,6 +300,7 @@
           "type": "doc", "title": "ZOMATO REVIEWS",
           "rows": ["REVIEW ENHANCEMENT", "UGC · AI · GROWTH", "PRD · CLICKUP"],
           "key": "// zomato review enhancement",
+          "wall": { "cap": "zomato reviews — the prd", "problem": "Thin, low-quality reviews", "label": "the scope", "win": "AI-assisted review prompts" },
           "text": "— AI-assisted review prompts to boost UGC quality, social proof and engagement loops.",
           "doc": { "title": "Zomato Review Enhancement", "summary": "AI-assisted review prompts to boost UGC quality, social proof, and user engagement loops.", "tags": ["UGC", "AI", "Growth"], "host": "ClickUp" },
           "links": [{ "label": "read the full prd", "href": "https://doc.clickup.com/9016458204/d/8cpreyw-56/product-requirements-doc" }]
@@ -299,6 +315,7 @@
           "type": "pdf", "title": "NOMADAI",
           "rows": ["0→1 THINKING", "LEAN CANVAS · JOURNEY MAPS", "PDF DECK"],
           "key": "// 0→1 thinking",
+          "wall": { "cap": "nomadai — 0→1 thinking", "problem": "Itinerary fatigue", "label": "the framework", "win": "Lean canvas + journey maps" },
           "text": "— solving “itinerary fatigue” through generative travel flows.",
           "pdf": { "src": "/NomadAIDeck (1).pdf", "logo": null, "type": "0→1 Thinking", "project": "NomadAI", "framework": "Lean Canvas & User Journey Mapping", "details": "How we moved from a vague idea of \"AI travel\" to a functional prototype by mapping the exact friction points in manual planning." },
           "links": [{ "label": "open the deck", "href": "/NomadAIDeck (1).pdf" }]
@@ -307,6 +324,7 @@
           "type": "pdf", "title": "FLIPKART REFUNDS",
           "rows": ["FIRST PRINCIPLES", "FIVE WHYS · RISK-REWARD", "PDF DECK"],
           "key": "// first principles thinking",
+          "wall": { "cap": "flipkart refunds — first principles", "problem": "Trust barriers in returns", "label": "the framework", "win": "Five whys + risk-reward" },
           "text": "— deconstructing trust barriers to automate e-commerce returns.",
           "pdf": { "src": "/Flipkart.pdf", "logo": "/logos/flipkart.png", "type": "First Principles Thinking", "project": "Flipkart Refund System", "framework": "Five Whys & Risk-Reward Matrix", "details": "Redesigning the refund architecture by asking: \"Why do we wait for physical verification?\" and building a trust-score based instant refund engine." },
           "links": [{ "label": "open the deck", "href": "/Flipkart.pdf" }]
@@ -315,6 +333,7 @@
           "type": "pdf", "title": "GOOGLE MAPS",
           "rows": ["UX HEURISTICS", "NIELSEN’S 10 HEURISTICS", "PDF DECK"],
           "key": "// ux heuristics thinking",
+          "wall": { "cap": "google maps — ux heuristics", "problem": "Too much on one screen", "label": "the framework", "win": "Nielsen’s 10 heuristics" },
           "text": "— reducing cognitive load through progressive disclosure.",
           "pdf": { "src": "/GOOGLEMAPS-20ba1985-2f88-4b92-9e3e-8eb760d41a24.pdf", "logo": "/logos/google-maps.png", "type": "UX Heuristics Thinking", "project": "Google Maps Analysis", "framework": "Nielsen's 10 Heuristics", "details": "An audit of the navigation experience, proposing a decluttered UI that only shows high-priority info based on user velocity and intent." },
           "links": [{ "label": "open the deck", "href": "/GOOGLEMAPS-20ba1985-2f88-4b92-9e3e-8eb760d41a24.pdf" }]
@@ -323,6 +342,7 @@
           "type": "pdf", "title": "ZOMATO REVIEWS",
           "rows": ["GROWTH THINKING", "AARRR · HOOK MODEL", "PDF DECK"],
           "key": "// growth thinking",
+          "wall": { "cap": "zomato reviews — growth thinking", "problem": "Social proof that doesn’t spread", "label": "the framework", "win": "AARRR + hook model" },
           "text": "— gamifying social proof to drive organic acquisition loops.",
           "pdf": { "src": "/Milestone--1Final-c7285664-8b23-40b9-b1e1-1f3633ae3406.pdf", "logo": "/logos/zomato.jpg", "type": "Growth Thinking", "project": "Zomato Reviews", "framework": "AARRR (Pirate Metrics) & Hook Model", "details": "Implementing a viral feedback loop where high-quality reviews trigger social triggers, increasing resurrection by 12%." },
           "links": [{ "label": "open the deck", "href": "/Milestone--1Final-c7285664-8b23-40b9-b1e1-1f3633ae3406.pdf" }]
@@ -337,6 +357,7 @@
           "type": "pipeline", "title": "AI PM PIPELINE",
           "rows": ["5 AGENTS", "IDEA → PRD", "MULTI-AGENT"],
           "key": "// ai product pipeline",
+          "wall": { "cap": "ai pm pipeline — idea to roadmap", "problem": "Raw ideas, no structure", "label": "the system", "win": "5 agents: idea → PRD" },
           "text": "— five agents that take a raw idea through market analysis, RICE scoring and a roadmap to a full PRD.",
           "agents": [
             { "name": "Ideation", "description": "Brainstorms 10+ divergent solutions based on problem-market fit." },
@@ -351,6 +372,7 @@
           "type": "sim", "sim": "prd-gen", "title": "IDEA → PRD",
           "rows": ["STRATEGY · LLM", "AUTOMATION", "TRY IT ON THE SCREEN"],
           "key": "// idea → prd generator",
+          "wall": { "cap": "idea → prd — try it live", "problem": "Vague ideas, blank PRDs", "label": "try it", "win": "Type an idea, get a PRD" },
           "text": "— transforming vague product ideas into structured PRDs using multi-agent strategic reasoning.",
           "steps": ["Extract Intent", "Market Sizing", "Comp. Analysis", "PRD Draft"],
           "tags": ["Strategy", "LLM", "Automation"],
@@ -360,6 +382,7 @@
           "type": "sim", "sim": "stock-analyzer", "title": "STOCK ANALYST",
           "rows": ["FINANCE · MULTI-AGENT", "REAL-TIME", "TRY IT ON THE SCREEN"],
           "key": "// multi-agent stock analyst",
+          "wall": { "cap": "stock analyst — agents that argue", "problem": "Too much market data, too little time", "label": "try it", "win": "Ask for a stock thesis" },
           "text": "— autonomous financial agents collaborating to build investment theses from real-time data.",
           "steps": ["Data Fetch", "Sentiment", "Technical", "Thesis"],
           "tags": ["Finance", "Multi-Agent", "Real-time"],
@@ -369,6 +392,7 @@
           "type": "sim", "sim": "wa-commerce", "title": "WHATSAPP AGENT",
           "rows": ["SALES · WHATSAPP", "COMMERCE", "TRY IT ON THE SCREEN"],
           "key": "// whatsapp commerce agent",
+          "wall": { "cap": "whatsapp agent — chat to checkout", "problem": "Sales lost between chat and payment", "label": "try it", "win": "Chat in, payment link out" },
           "text": "— end-to-end sales automation from chat intent to final payment link generation.",
           "steps": ["Intent Match", "Catalog Search", "Payment Link"],
           "tags": ["Sales", "WhatsApp", "Commerce"],
@@ -378,6 +402,7 @@
           "type": "sim", "sim": "voice-research", "title": "VOICE RESEARCH",
           "rows": ["VOICE AI · NLP", "FLIPKART", "TRY IT ON THE SCREEN"],
           "key": "// ai voice research agent",
+          "wall": { "cap": "voice research — interviews → insights", "problem": "Hours of interview audio", "label": "try it", "win": "Insights + feature requests" },
           "text": "— analysing user audio interviews to extract actionable product insights and feature requests.",
           "steps": ["Audio NLP", "Insight Extraction", "Feature Recs"],
           "tags": ["Voice AI", "NLP", "Flipkart"],
