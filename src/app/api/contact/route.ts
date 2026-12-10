@@ -15,9 +15,12 @@ import { ownerEmail, visitorEmail, type Mail } from '@/lib/contactEmails'
  */
 const TO = process.env.CONTACT_TO || 'connect@kdeshmukh.work'
 const FROM = process.env.CONTACT_FROM || 'Portfolio <onboarding@resend.dev>'
+/* visitors see the auto-reply from Kaustubh by name; the address stays the verified sender */
+const FROM_ADDR = (FROM.match(/<([^>]+)>/) || [, FROM])[1].trim()
+const FROM_KD = `${process.env.CONTACT_NAME || 'Kaustubh Deshmukh'} <${FROM_ADDR}>`
 const FALLBACK = `Couldn’t send right now. Please email ${TO} directly.`
 
-async function send(mail: Mail, to: string, replyTo: string) {
+async function send(mail: Mail, to: string, replyTo: string, from = FROM) {
   const key = process.env.RESEND_API_KEY
   if (!key) {
     console.warn('[contact] RESEND_API_KEY is not set; email not sent')
@@ -26,7 +29,7 @@ async function send(mail: Mail, to: string, replyTo: string) {
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: FROM, to: [to], reply_to: replyTo, ...mail }),
+    body: JSON.stringify({ from, to: [to], reply_to: replyTo, ...mail }),
   })
   if (!r.ok) console.error('[contact] Resend error', r.status, await r.text().catch(() => ''))
   return r.ok
@@ -64,7 +67,7 @@ export async function POST(req: Request) {
     })
     // the auto-reply is a courtesy: only send it once the lead itself got through
     if (sent) {
-      await send(visitorEmail(lead), email, TO).catch(err => console.error('[contact] auto-reply failed:', err))
+      await send(visitorEmail(lead), email, TO, FROM_KD).catch(err => console.error('[contact] auto-reply failed:', err))
     }
 
     if (!sent && !saved) return NextResponse.json({ error: FALLBACK }, { status: 502 })
